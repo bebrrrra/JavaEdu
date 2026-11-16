@@ -46,7 +46,7 @@ public class Warehouse {
                 System.out.println("Invalid product number");
                 return;
             }
-            current.next = current;
+            current = current.next;
         }
 
         if (current.next == null){
