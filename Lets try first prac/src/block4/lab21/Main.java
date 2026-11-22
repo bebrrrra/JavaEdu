@@ -38,7 +38,8 @@ public class Main {
     public static void main(String[] args) throws IOException {
         // Задание 1
         String[] words = {"один", "два", "три"};
-        Integer[] numbers = {10, 20, 30};
+        Integer[] numbers = {Integer.valueOf(10),
+                Integer.valueOf(20), Integer.valueOf(30)};
         System.out.println("Строки: " + arrayToList(words));
         System.out.println("Числа: " + arrayToList(numbers));
 
@@ -49,7 +50,7 @@ public class Main {
         System.out.println("Элемент числового массива с индексом 2: " + numberArray.get(2));
 
         // Для примитивов применяются классы-обёртки: Integer вместо int, Long вместо long.
-        GenericArray<Long> longArray = new GenericArray<>(new Long[]{100L, 200L});
+        GenericArray<Long> longArray = new GenericArray<>(new Long[]{Long.valueOf(100L), Long.valueOf(200L)});
         System.out.println("Элемент массива Long с индексом 0: " + longArray.get(0));
 
         // Задание 4: если путь не передан, используем текущую папку проекта.
@@ -57,20 +58,3 @@ public class Main {
         printFirstFiveFiles(directory);
     }
 }
-
-// Задания 2 и 3: хранение типизированного массива и получение элемента по индексу.
-class GenericArray<T> {
-    private final T[] elements;
-
-    public GenericArray(T[] elements) {
-        this.elements = elements.clone();
-    }
-
-    public T get(int index) {
-        if (index < 0 || index >= elements.length) {
-            throw new IndexOutOfBoundsException("Неверный индекс: " + index);
-        }
-        return elements[index];
-    }
-}
-
