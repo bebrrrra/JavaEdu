@@ -1,0 +1,8 @@
+# Java compiler output
+out/
+*.class
+
+# Local IntelliJ IDEA files
+.idea/workspace.xml
+.idea/shelf/
+.idea/tasks.xml
