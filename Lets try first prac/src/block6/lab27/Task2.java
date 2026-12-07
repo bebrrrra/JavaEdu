@@ -1,36 +1,26 @@
 package block6.lab27;
 
-import java.util.HashMap;
-import java.util.Map;
-
 public class Task2 {
-    public static HashMap<String, String> createMap() {
-        HashMap<String, String> people = new HashMap<>();
-        people.put("Иванов", "Алексей");
-        people.put("Петров", "Мария");
-        people.put("Сидоров", "Иван");
-        people.put("Смирнов", "Алексей");
-        people.put("Волков", "Анна");
-        people.put("Орлов", "Дмитрий");
-        people.put("Козлов", "Мария");
-        people.put("Попов", "Елена");
-        people.put("Соколов", "Павел");
-        people.put("Морозов", "Алексей");
-        return people;
-    }
+    private static final String[] KEYS = {
+            "Aa", "BB", "Java", "Python", "Kotlin", "Scala", "Ruby", "Go", "Rust", "Swift"
+    };
 
-    public static int getSameFirstNameCount(Map<String, String> people, String name) {
-        int count = 0;
-        for (String firstName : people.values()) {
-            if (firstName.equals(name)) {
-                count++;
-            }
+    public static hashtab createDictionary() {
+        hashtab dictionary = new hashtab();
+        for (int i = 0; i < KEYS.length; i++) {
+            dictionary.hashtabAdd(KEYS[i], "Значение " + (i + 1));
         }
-        return count;
+        return dictionary;
     }
 
-    public static int getSameLastNameCount(Map<String, String> people, String lastName) {
-        // Фамилия служит ключом HashMap, поэтому по ней хранится максимум одна запись.
-        return people.containsKey(lastName) ? 1 : 0;
+    public static void main(String[] args) {
+        hashtab dictionary = createDictionary();
+        for (int i = 0; i < KEYS.length; i++) {
+            String value = dictionary.hashtabLookup(KEYS[i]);
+            if (!("Значение " + (i + 1)).equals(value)) {
+                throw new IllegalStateException("Неверное значение для ключа " + KEYS[i]);
+            }
+            System.out.println(KEYS[i] + " → " + value);
+        }
     }
 }
