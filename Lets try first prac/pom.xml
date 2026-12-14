@@ -24,7 +24,7 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
-                <configuration><includes><include>block7/**/*.java</include></includes></configuration>
+                <configuration><includes><include>block7/**/*.java</include><include>block8/**/*.java</include></includes></configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
